@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Rocío 💖</title>
+
+<style>
+body {
+  background: #ffe4ec;
+  text-align: center;
+  font-family: 'Comic Sans MS', cursive;
+  color: #ff1493;
+  padding-top: 50px;
+  overflow: hidden;
+}
+
+h1 {
+  font-size: 45px;
+  background-color: white;
+  display: inline-block;
+  padding: 20px;
+  border-radius: 20px;
+}
+
+button {
+  font-size: 22px;
+  padding: 12px 30px;
+  margin: 20px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+#si {
+  background-color: hotpink;
+  color: white;
+}
+
+#no {
+  background-color: white;
+  color: hotpink;
+  position: absolute;
+}
+
+/* CORAZONES */
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 24px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>💖 Rocío, ¿quieres ser mi San Valentín? 💖</h1>
+
+<br>
+
+<button id="si" onclick="mostrarCarta()">Sí 💗</button>
+<button id="no">No :(</button>
+
+<script>
+// Botón NO que huye
+const no = document.getElementById("no");
+no.addEventListener("mouseover", () => {
+  no.style.left = Math.random() * (window.innerWidth - 100) + "px";
+  no.style.top = Math.random() * (window.innerHeight - 50) + "px";
+});
+
+// Carta cuando diga SÍ
+function mostrarCarta() {
+  document.body.innerHTML = `
+  <div style="background:white; padding:30px; border-radius:20px; font-size:25px; color:hotpink; max-width:600px; margin:auto;">
+  <h2>Para Rocío 💖</h2>
+  <p>Rocío, te amo mucho. Gracias por hacerme tan feliz y por ser tan buena conmigo.</p>
+  <p>espero salgamos a comer algo rico juntos.</p>
+  <p>Feliz San Valentín 💗</p>
+  </div>`;
+}
+
+// LLUVIA DE CORAZONES
+function crearCorazon() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}
+
+setInterval(crearCorazon, 300);
+</script>
+
+</body>
+</html>
